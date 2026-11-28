@@ -20,9 +20,8 @@ describe('Links de agendamento', () => {
       expect(new URL(link).searchParams.get('text')).toContain('informações?')
     },
   )
-  it('mantém os dois serviços ainda não confirmados desativados', () => {
+  it('mantém o serviço ainda não confirmado desativado', () => {
     expect(business.services.filter((s) => !s.enabled).map((s) => s.id)).toEqual([
-      'higienizacao-interna',
       'vitrificacao-pintura',
     ])
   })

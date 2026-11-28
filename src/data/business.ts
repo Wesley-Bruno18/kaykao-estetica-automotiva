@@ -109,7 +109,8 @@ export const business = {
     {
       id: 'polimento-comercial',
       name: 'Polimento comercial',
-      description: 'Tira riscos leves e devolve o brilho da pintura.',
+      description:
+        'Inclui lavagem completa, descontaminação da pintura, isolamento das partes sensíveis e polimento para reduzir até 65% dos riscos passíveis de remoção, devolvendo brilho e proteção à pintura.',
       message: 'um polimento comercial',
       icon: 'sparkles',
       enabled: true,
@@ -123,7 +124,8 @@ export const business = {
     {
       id: 'polimento-tecnico',
       name: 'Polimento técnico',
-      description: 'Correção de pintura em etapas, para o acabamento mais fino.',
+      description:
+        'O processo inclui lavagem técnica, descontaminação e análise da pintura, definição do setup, polimento técnico e finalização com selante ou cera.',
       message: 'um polimento técnico',
       icon: 'disc',
       enabled: true,
@@ -163,10 +165,11 @@ export const business = {
       },
     },
     {
-      id: 'lavagem-simples',
-      name: 'Lavagem simples',
-      description: 'Lataria, rodas e vidros limpos.',
-      message: 'uma lavagem simples',
+      id: 'lavagem-tradicional',
+      name: 'Lavagem tradicional',
+      description:
+        'Lavagem completa do veículo, aspiração interna, limpeza do painel e finalização com acabamento e condicionador de pneus — a conhecida geral.',
+      message: 'uma lavagem tradicional',
       icon: 'droplets',
       enabled: true,
       image: {
@@ -177,10 +180,11 @@ export const business = {
       },
     },
     {
-      id: 'lavagem-detalhada',
-      name: 'Lavagem detalhada',
-      description: 'Frisos, rodas, encaixes e cada canto.',
-      message: 'uma lavagem detalhada',
+      id: 'lavagem-tecnica',
+      name: 'Lavagem técnica',
+      description:
+        'Inclui pré-lavagem, limpeza detalhada de cantos, emblemas e áreas não alcançadas na lavagem tradicional, descontaminação da pintura, revitalização dos plásticos internos e externos, aplicação de cera e condicionador de pneus.',
+      message: 'uma lavagem técnica',
       icon: 'spray',
       enabled: true,
       image: {
@@ -204,14 +208,29 @@ export const business = {
         position: 'center 60%',
       },
     },
-    // Ativar somente quando a empresa confirmar a oferta e a descrição.
     {
       id: 'higienizacao-interna',
-      name: 'Higienização interna',
-      description: 'Cuidado com os materiais e a limpeza do interior.',
-      message: 'uma higienização interna',
+      name: 'Higienização interna completa',
+      description:
+        'Limpeza completa de teto, colunas, cintos de segurança, painel, forros de porta, bancos, porta-malas e carpete, com revitalização dos plásticos internos.',
+      message: 'uma higienização interna completa',
       icon: 'seat',
-      enabled: false,
+      enabled: true,
+    },
+    {
+      id: 'lavagem-motor',
+      name: 'Lavagem de motor',
+      description:
+        'Limpeza técnica do motor para melhorar a estética, facilitar a manutenção e finalizar com aplicação de verniz específico para motores.',
+      message: 'uma lavagem de motor',
+      icon: 'refresh',
+      enabled: true,
+      image: {
+        src: '/images/motor-480.webp',
+        alt: 'Cofre do motor de um Chevrolet limpo na oficina da Kaykão.',
+        illustrative: false,
+        position: 'center',
+      },
     },
     {
       id: 'vitrificacao-pintura',

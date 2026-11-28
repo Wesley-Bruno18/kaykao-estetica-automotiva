@@ -12,7 +12,7 @@ for (const width of [320, 375, 390, 414, 430, 768, 1024, 1440]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
       width,
     )
-    await expect(page.locator('.service-item')).toHaveCount(7)
+    await expect(page.locator('.service-item')).toHaveCount(9)
     for (const id of ['servicos', 'resultados', 'trabalhos', 'sobre', 'avaliacoes', 'contato'])
       await expect(page.locator(`#${id}`)).toBeAttached()
     const tooSmall = await page.locator('a, button, input').evaluateAll((elements) =>
