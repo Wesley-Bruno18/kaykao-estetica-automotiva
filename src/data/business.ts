@@ -1,0 +1,354 @@
+export type Service = {
+  id: string
+  name: string
+  description: string
+  message: string
+  icon: 'sparkles' | 'disc' | 'headlight' | 'shield' | 'droplets' | 'spray' | 'refresh' | 'seat'
+  enabled: boolean
+  image?: BusinessImage
+}
+
+export type BusinessImage = {
+  src: string
+  srcSet?: string
+  alt: string
+  illustrative: boolean
+  position?: string
+  width?: number
+  height?: number
+}
+
+export type GalleryItem = {
+  id: string
+  title: string
+  category: string
+  image: BusinessImage | null
+}
+
+export type Comparison = {
+  id: string
+  service: string
+  before: BusinessImage | null
+  after: BusinessImage | null
+}
+
+export type Review = {
+  id: string
+  name: string
+  rating: number
+  text: string
+  verified: boolean
+}
+
+export type Hours = Record<number, { open: string; close: string } | null>
+
+// Fonte única dos dados comerciais. Não preencher links ou depoimentos por suposição.
+export const business = {
+  name: 'Kaykão',
+  fullName: 'Kaykão Estética Automotiva',
+  tagline: 'Estética automotiva',
+  whatsapp: '5521992630330',
+  phoneDisplay: '(21) 99263-0330',
+  instagramUrl: 'https://www.instagram.com/kaykaopolimentos/',
+  googleReviewsUrl:
+    'https://www.google.com/maps/search/?api=1&query=Kayk%C3%A3o%20Est%C3%A9tica%20Automotiva%2C%20Tv.%20Santa%20In%C3%AAs%2C%2014%2C%20Santa%20Cruz%2C%20Rio%20de%20Janeiro%2C%20RJ%2C%2023550-362%2C%20%2821%29%2099263-0330',
+  timezone: 'America/Sao_Paulo',
+  address: {
+    street: 'Tv. Santa Inês, 14',
+    neighborhood: 'Santa Cruz',
+    city: 'Rio de Janeiro',
+    state: 'RJ',
+    postalCode: '23550-362',
+    country: 'BR',
+  },
+  copy: {
+    heroTitle: 'SEU CARRO COM CARA DE ZERO.',
+    heroDescription: 'Polimento, higienização, vitrificação e lavagem detalhada em Santa Cruz, RJ.',
+    servicesDescription: 'Do polimento à higienização interna, para carros e motos.',
+    about:
+      'A Kaykão é o lugar pra quem gosta do carro ou da moto bem cuidados. Cada material é tratado com o produto certo, em espaço preparado e com profissional especializado.',
+  },
+  // Números transcritos do briefing. Só aparecem sem ressalva após confirmação.
+  google: { rating: 5.0, count: 102, confirmed: false },
+  // 0 = domingo, 1 = segunda ... 6 = sábado. Não considera feriados.
+  hours: {
+    0: null,
+    1: null,
+    2: { open: '08:00', close: '18:00' },
+    3: { open: '08:00', close: '18:00' },
+    4: { open: '08:00', close: '18:00' },
+    5: { open: '08:00', close: '18:00' },
+    6: { open: '08:00', close: '15:00' },
+  } as Hours,
+  images: {
+    hero: {
+      src: '/images/encontro-rabony.webp',
+      srcSet: '/images/encontro-rabony-400.webp 400w, /images/encontro-rabony.webp 640w',
+      alt: 'Integrantes da Kaykão com Ao Raboni em frente a um carro vermelho.',
+      illustrative: false,
+      width: 640,
+      height: 735,
+    },
+    about: {
+      src: '/images/profissional-polindo.webp',
+      alt: 'Profissional da Kaykão utilizando uma politriz sobre uma superfície preta.',
+      illustrative: false,
+      width: 562,
+      height: 1000,
+    },
+    contact: {
+      src: '/images/sedan-cinza.webp',
+      alt: 'Sedã cinza na oficina da Kaykão, sobre o piso verde e preto.',
+      illustrative: false,
+      position: 'center 60%',
+      width: 961,
+      height: 1000,
+    },
+  } satisfies Record<string, BusinessImage>,
+  services: [
+    {
+      id: 'polimento-comercial',
+      name: 'Polimento comercial',
+      description: 'Tira riscos leves e devolve o brilho da pintura.',
+      message: 'um polimento comercial',
+      icon: 'sparkles',
+      enabled: true,
+      image: {
+        src: '/images/polimento-bmw-480.webp',
+        alt: 'Profissional da Kaykão polindo o capô de uma BMW.',
+        illustrative: false,
+        position: 'center 35%',
+      },
+    },
+    {
+      id: 'polimento-tecnico',
+      name: 'Polimento técnico',
+      description: 'Correção de pintura em etapas, para o acabamento mais fino.',
+      message: 'um polimento técnico',
+      icon: 'disc',
+      enabled: true,
+      image: {
+        src: '/images/profissional-polindo-480.webp',
+        alt: 'Detalhe do profissional da Kaykão utilizando uma politriz.',
+        illustrative: false,
+        position: 'center 65%',
+      },
+    },
+    {
+      id: 'polimento-farol',
+      name: 'Polimento de farol',
+      description: 'Sai o amarelado, volta a transparência.',
+      message: 'um polimento de farol',
+      icon: 'headlight',
+      enabled: true,
+      image: {
+        src: '/images/farol-depois.webp',
+        alt: 'Farol transparente após o polimento na Kaykão.',
+        illustrative: false,
+        position: 'center',
+      },
+    },
+    {
+      id: 'vitrificacao-farol',
+      name: 'Vitrificação de farol',
+      description: 'Proteção para o farol continuar claro.',
+      message: 'uma vitrificação de farol',
+      icon: 'shield',
+      enabled: true,
+      image: {
+        src: '/images/farol-depois.webp',
+        alt: 'Detalhe do farol de um veículo atendido na Kaykão.',
+        illustrative: false,
+        position: '70% center',
+      },
+    },
+    {
+      id: 'lavagem-simples',
+      name: 'Lavagem simples',
+      description: 'Lataria, rodas e vidros limpos.',
+      message: 'uma lavagem simples',
+      icon: 'droplets',
+      enabled: true,
+      image: {
+        src: '/images/lavagem-oficina-480.webp',
+        alt: 'Carro coberto de espuma durante uma lavagem na Kaykão.',
+        illustrative: false,
+        position: '70% center',
+      },
+    },
+    {
+      id: 'lavagem-detalhada',
+      name: 'Lavagem detalhada',
+      description: 'Frisos, rodas, encaixes e cada canto.',
+      message: 'uma lavagem detalhada',
+      icon: 'spray',
+      enabled: true,
+      image: {
+        src: '/images/lavagem-oficina-480.webp',
+        alt: 'Profissional lavando um carro na oficina da Kaykão.',
+        illustrative: false,
+        position: '60% center',
+      },
+    },
+    {
+      id: 'lavagem-manutencao',
+      name: 'Lavagem de manutenção',
+      description: 'Para quem já cuida e quer manter assim.',
+      message: 'uma lavagem de manutenção',
+      icon: 'refresh',
+      enabled: true,
+      image: {
+        src: '/images/sedan-cinza-480.webp',
+        alt: 'Sedã cinza com pintura brilhante na oficina da Kaykão.',
+        illustrative: false,
+        position: 'center 60%',
+      },
+    },
+    // Ativar somente quando a empresa confirmar a oferta e a descrição.
+    {
+      id: 'higienizacao-interna',
+      name: 'Higienização interna',
+      description: 'Cuidado com os materiais e a limpeza do interior.',
+      message: 'uma higienização interna',
+      icon: 'seat',
+      enabled: false,
+    },
+    {
+      id: 'vitrificacao-pintura',
+      name: 'Vitrificação de pintura',
+      description: 'Proteção para a pintura e o brilho do seu veículo.',
+      message: 'uma vitrificação de pintura',
+      icon: 'shield',
+      enabled: false,
+    },
+  ] satisfies Service[],
+  comparisons: [
+    // Fotos da referência confirmadas pelo usuário em 21/11/2026.
+    {
+      id: 'farol',
+      service: 'Polimento de farol',
+      before: {
+        src: '/images/farol-antes.webp',
+        alt: 'Farol do carro prata antes do polimento na Kaykão, com a lente amarelada e opaca.',
+        illustrative: false,
+      },
+      after: {
+        src: '/images/farol-depois.webp',
+        alt: 'O mesmo farol após o polimento na Kaykão, com a lente transparente.',
+        illustrative: false,
+      },
+    },
+  ] as Comparison[],
+  gallery: [
+    {
+      id: 'encontro-rabony',
+      title: 'Encontro com Ao Raboni',
+      category: 'Registro da equipe',
+      image: {
+        src: '/images/encontro-rabony.webp',
+        srcSet: '/images/encontro-rabony-400.webp 400w, /images/encontro-rabony.webp 640w',
+        alt: 'Integrantes da Kaykão com Ao Raboni em frente a um carro vermelho.',
+        illustrative: false,
+        width: 640,
+        height: 735,
+      },
+    },
+    {
+      id: 'fusca',
+      title: 'Fusca azul',
+      category: 'Clássicos bem cuidados',
+      image: {
+        src: '/images/fusca-azul.webp',
+        srcSet: '/images/fusca-azul-480.webp 480w, /images/fusca-azul.webp 750w',
+        alt: 'Fusca azul e branco na oficina da Kaykão.',
+        illustrative: false,
+        width: 750,
+        height: 1000,
+      },
+    },
+    {
+      id: 'moto',
+      title: 'Duas rodas, mesmo cuidado',
+      category: 'Estética para motos',
+      image: {
+        src: '/images/moto-honda.webp',
+        srcSet: '/images/moto-honda-480.webp 480w, /images/moto-honda.webp 1600w',
+        alt: 'Moto Honda cinza e laranja na oficina da Kaykão.',
+        illustrative: false,
+        width: 1600,
+        height: 900,
+      },
+    },
+    {
+      id: 'polimento',
+      title: 'Polimento em ação',
+      category: 'Cuidado com cada detalhe',
+      image: {
+        src: '/images/profissional-polindo.webp',
+        srcSet:
+          '/images/profissional-polindo-480.webp 480w, /images/profissional-polindo.webp 562w',
+        alt: 'Profissional da Kaykão utilizando uma politriz.',
+        illustrative: false,
+        width: 562,
+        height: 1000,
+      },
+    },
+    {
+      id: 'motor',
+      title: 'Cofre do motor',
+      category: 'Um olhar de perto',
+      image: {
+        src: '/images/motor.webp',
+        srcSet: '/images/motor-480.webp 480w, /images/motor.webp 750w',
+        alt: 'Cofre do motor de um Chevrolet com o capô aberto na oficina.',
+        illustrative: false,
+        width: 750,
+        height: 1000,
+      },
+    },
+    {
+      id: 'lavagem',
+      title: 'Lavagem na oficina',
+      category: 'Cuidado em cada etapa',
+      image: {
+        src: '/images/lavagem-oficina.webp',
+        srcSet: '/images/lavagem-oficina-480.webp 480w, /images/lavagem-oficina.webp 1600w',
+        alt: 'Profissional da Kaykão lavando um carro coberto de espuma.',
+        illustrative: false,
+        width: 1600,
+        height: 900,
+      },
+    },
+    {
+      id: 'sedan',
+      title: 'Brilho em cada detalhe',
+      category: 'Na oficina da Kaykão',
+      image: {
+        src: '/images/sedan-cinza.webp',
+        srcSet: '/images/sedan-cinza-480.webp 480w, /images/sedan-cinza.webp 961w',
+        alt: 'Sedã cinza com pintura brilhante na oficina da Kaykão.',
+        illustrative: false,
+        width: 961,
+        height: 1000,
+      },
+    },
+    {
+      id: 'bmw',
+      title: 'Polimento na BMW',
+      category: 'Registro em evento automotivo',
+      image: {
+        src: '/images/polimento-bmw.webp',
+        srcSet: '/images/polimento-bmw-480.webp 480w, /images/polimento-bmw.webp 750w',
+        alt: 'Profissional da Kaykão polindo uma BMW em um evento automotivo.',
+        illustrative: false,
+        width: 750,
+        height: 1000,
+      },
+    },
+  ] as GalleryItem[],
+  // Adicione somente avaliações reais, autorizadas e conferidas.
+  reviews: [] as Review[],
+}
+
+export const fullAddress = `${business.address.street}, ${business.address.neighborhood}, ${business.address.city}, ${business.address.state}, ${business.address.postalCode}`
+export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fullAddress)}`

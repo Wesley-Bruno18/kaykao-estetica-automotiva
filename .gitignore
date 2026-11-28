@@ -1,0 +1,33 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.vercel/
+test-results/
+playwright-report/
+coverage/
+# Materiais de referência, capturas e scripts internos de preparação de imagens.
+artifacts/
+scripts/extract-headlight-photos.mjs
+scripts/prepare-company-photos.mjs
+scripts/prepare-reference-assets.mjs
+scripts/screenshots.mjs
+scripts/verify-production.mjs
+# Imagens de rascunho/referência que não são utilizadas pela landing page.
+public/images/about-900.webp
+public/images/hero-1600.webp
+public/images/hero-800.webp
+public/images/hero-reference-1536.webp
+public/images/hero-reference-800.webp
+public/images/og-image.jpg
+public/images/og-reference.jpg
+public/images/polishing-reference-1000.webp
+public/images/polishing-reference-480.webp
+public/images/service-headlight.webp
+public/images/service-wash.webp
+public/images/service-wheel.webp
+*.tsbuildinfo
+*.log
+
+.vercel

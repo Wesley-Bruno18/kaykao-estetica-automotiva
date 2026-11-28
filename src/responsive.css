@@ -1,0 +1,325 @@
+@layer responsive {
+  @media (min-width: 600px) {
+    .container {
+      width: min(1080px, calc(100% - 64px));
+    }
+    .header-whatsapp {
+      padding-inline: 15px;
+    }
+    .header-whatsapp > span {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+      font-size: 0.75rem;
+      text-transform: none;
+    }
+    .hero {
+      padding-block: 32px 48px;
+    }
+    .hero-inner {
+      padding: 0;
+    }
+    .hero h1 {
+      font-size: 4.75rem;
+    }
+    .hero .eyebrow {
+      max-width: none;
+      font-size: 0.75rem;
+    }
+    .hero-description {
+      max-width: 360px;
+    }
+    .hero-buttons {
+      align-items: flex-start;
+    }
+    .hero-buttons .button {
+      min-width: 215px;
+    }
+    .hero-buttons .button-primary {
+      min-width: 290px;
+    }
+    .trust-inner {
+      grid-template-columns: 1fr;
+    }
+    .trust-inner:has(.trust-rating) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .trust-item,
+    .trust-rating {
+      padding: 20px 28px;
+    }
+    .trust-inner > :first-child {
+      padding-left: 0;
+    }
+    .trust-rating + .trust-item {
+      border-top: 0;
+      border-left: 1px solid var(--border);
+    }
+    .service-item {
+      grid-template-columns: 132px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 22px;
+      padding: 12px;
+    }
+    .service-thumbnail {
+      grid-row: auto;
+      height: 85px;
+      align-self: center;
+    }
+    .service-copy h3 {
+      font-size: 1.0625rem;
+    }
+    .service-copy p {
+      font-size: 1rem;
+    }
+    .service-book {
+      grid-column: auto;
+      margin: 0 8px 0 0;
+      min-width: 130px;
+    }
+    .comparison-stage {
+      aspect-ratio: var(--comparison-aspect, 2.1);
+    }
+    .comparison-demo {
+      left: auto;
+      right: 20px;
+      bottom: 20px;
+      font-size: 0.75rem;
+      padding: 5px 10px;
+    }
+    .gallery-grid {
+      column-gap: 20px;
+    }
+    .lightbox-image {
+      aspect-ratio: 1.5;
+    }
+    .review-card {
+      flex-basis: calc(50% - 8px);
+    }
+    .contact-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .footer-top {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .footer-bottom {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+    }
+  }
+  @media (min-width: 1000px) {
+    :root {
+      --header-height: 80px;
+    }
+    .section {
+      padding-block: 60px;
+    }
+    .brand {
+      padding-left: 0;
+    }
+    .brand::before {
+      display: none;
+    }
+    .brand-name {
+      font: 650 2rem/1 var(--heading);
+      letter-spacing: 0.04em;
+    }
+    .brand-tagline {
+      font-size: 0.625rem;
+      letter-spacing: 0.12em;
+    }
+    .desktop-nav {
+      display: flex;
+      gap: 22px;
+      margin-left: auto;
+      margin-right: 20px;
+    }
+    .desktop-nav a {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-width: 44px;
+      min-height: 44px;
+      font-size: 0.8125rem;
+      color: #bec4bf;
+    }
+    .desktop-nav a:hover {
+      color: var(--green);
+    }
+    .menu-toggle,
+    .mobile-nav {
+      display: none;
+    }
+    .hero {
+      padding-block: 32px;
+    }
+    .hero-layout {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-image {
+      grid-column: 2;
+      grid-row: 1;
+      max-width: 490px;
+    }
+    .hero-inner {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .hero h1 {
+      font-size: 5.25rem;
+      max-width: 5.6em;
+    }
+    .hero-description {
+      max-width: 390px;
+      font-size: 1.0625rem;
+    }
+    .hero-buttons {
+      margin-top: 24px;
+      gap: 12px;
+    }
+    .hero h1 em > span {
+      color: var(--text);
+    }
+    .trust-inner strong {
+      font-size: 1rem;
+      text-transform: uppercase;
+    }
+    .trust-item,
+    .trust-rating {
+      gap: 16px;
+    }
+    .trust-item svg,
+    .trust-star {
+      width: 30px;
+      height: 30px;
+    }
+    .services-intro {
+      padding-top: 0;
+    }
+    .service-item {
+      grid-template-columns: 140px minmax(0, 1fr) 145px;
+      padding: 10px 12px;
+    }
+    .service-thumbnail {
+      height: 86px;
+    }
+    .service-copy h3 {
+      font-size: 1.125rem;
+    }
+    .service-copy p {
+      max-width: none;
+    }
+    .service-help {
+      margin-top: 14px;
+    }
+    .section-topline {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+    .section-topline .section-heading {
+      margin-bottom: 0;
+    }
+    .section-note {
+      display: none;
+    }
+    .comparison-stage {
+      aspect-ratio: var(--comparison-aspect, 2.9);
+    }
+    .comparison-placeholder svg {
+      width: 75%;
+    }
+    .comparison-card figcaption {
+      padding: 18px 24px;
+    }
+    .gallery-grid {
+      columns: 4;
+      column-gap: 16px;
+    }
+    .gallery-caption strong {
+      font-size: 0.9375rem;
+    }
+    .gallery-note {
+      margin-bottom: 0;
+    }
+    .about-layout {
+      grid-template-columns: 0.9fr 1.1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .about-copy h2 {
+      font-size: 2.5rem;
+      max-width: 490px;
+    }
+    .about-copy > p:not(.eyebrow) {
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+    .about-copy .eyebrow {
+      margin-bottom: 14px;
+    }
+    .about-copy .button {
+      margin-top: 20px;
+    }
+    .review-card {
+      flex-basis: calc((100% - 32px) / 3);
+      padding: 22px;
+    }
+    .contact-card {
+      padding: 26px;
+    }
+    .hours-list {
+      margin-top: 25px;
+    }
+    .hours-list > div {
+      padding-block: 16px;
+    }
+    .hours-note {
+      max-width: 380px;
+      margin-top: 24px;
+    }
+    .map-panel {
+      height: 150px;
+    }
+    .contact-cta {
+      padding-block: 48px;
+    }
+    .cta-inner h2 {
+      font-size: 2.25rem;
+    }
+    .cta-inner .button {
+      margin-top: 22px;
+    }
+    .site-footer {
+      padding-block: 30px;
+    }
+    .floating-whatsapp {
+      right: 24px;
+      bottom: 24px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
