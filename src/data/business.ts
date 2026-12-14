@@ -365,8 +365,30 @@ export const business = {
       },
     },
   ] as GalleryItem[],
-  // Adicione somente avaliações reais, autorizadas e conferidas.
-  reviews: [] as Review[],
+  // Avaliações reais verificadas nos links do Google Maps enviados pela empresa em 27/11/2026.
+  reviews: [
+    {
+      id: 'lsilva',
+      name: 'LSilva',
+      rating: 5,
+      text: 'Serviço excepcional, profissionais com excelência. Sempre tive medo de lavar motor e um certo receio, mas a equipe me deixou super tranquilo e tive um resultado mega satisfatório. Atendimento fora de série! E Serviço nota 10. Estão de parabéns',
+      verified: true,
+    },
+    {
+      id: 'paulo-roberto',
+      name: 'Paulo Roberto',
+      rating: 5,
+      text: 'Fui recebido pelo Marcos, Profissional de alta qualidade, atencioso, cuidadoso, fez um ótimo serviço no farol do meu carro.Super indico!',
+      verified: true,
+    },
+    {
+      id: 'romulo-viana',
+      name: 'Romulo Viana',
+      rating: 5,
+      text: 'Serviço excelente! Minha moto saiu nova, parece ateyque saiu da concessionária agora. Bom demais!',
+      verified: true,
+    },
+  ] as Review[],
 }
 
 export const fullAddress = `${business.address.street}, ${business.address.neighborhood}, ${business.address.city}, ${business.address.state}, ${business.address.postalCode}`

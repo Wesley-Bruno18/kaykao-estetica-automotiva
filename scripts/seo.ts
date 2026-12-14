@@ -15,9 +15,9 @@ export function seoPlugin(env: Record<string, string>): Plugin {
       'VITE_SITE_URL deve ser uma origem HTTPS, sem caminho, parâmetros ou fragmentos.',
     )
   const ready = env.VITE_PUBLISH_READY === 'true' && !!siteUrl
-  const title = `${business.fullName} | Santa Cruz, RJ`
+  const title = `${business.fullName} | Kaykão Polimentos em Santa Cruz, RJ`
   const description =
-    'Polimento, cuidado com faróis e lavagem detalhada para carros e motos em Santa Cruz, Rio de Janeiro. Agende na Kaykão pelo WhatsApp.'
+    'Kaykão Polimentos e Estética Automotiva em Santa Cruz, RJ: polimento, lavagem e higienização para carros e motos. Agende pelo WhatsApp.'
   const robots = ready
     ? `User-agent: *\nAllow: /\nSitemap: ${siteUrl}/sitemap.xml\n`
     : 'User-agent: *\nDisallow: /\n'
@@ -27,6 +27,7 @@ export function seoPlugin(env: Record<string, string>): Plugin {
     '@context': 'https://schema.org',
     '@type': 'AutomotiveBusiness',
     name: business.fullName,
+    alternateName: 'Kaykão Polimentos',
     telephone: `+${business.whatsapp}`,
     ...(siteUrl && { url: `${siteUrl}/`, image: `${siteUrl}/images/og-kaykao.jpg` }),
     address: {

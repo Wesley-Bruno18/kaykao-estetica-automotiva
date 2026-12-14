@@ -103,6 +103,8 @@ test('carrossel e mapa sob demanda', async ({ page }) => {
     }),
   )
   await page.goto('/')
+  await expect(page.locator('.review-author').filter({ hasText: 'LSilva' })).toBeVisible()
+  await expect(page.getByText('Avaliação no Google', { exact: true })).toHaveCount(3)
   await expect(page.locator('iframe')).toHaveCount(0)
   await page.getByRole('button', { name: 'Próxima avaliação' }).click()
   await expect
